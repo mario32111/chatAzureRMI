@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="es" class="h-100">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chat de IA</title>
+    <!-- Usamos el CDN de Tailwind para el diseño responsivo y moderno -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.socket.io/4.7.2/socket.io.min.js"></script>
+
+    <style>
+        /* Estilo para un scroll suave */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Estilos para la barra de scroll (WebKit) */
+        #messages::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        #messages::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 10px;
+        }
+
+        #messages::-webkit-scrollbar-thumb {
+            background: #d1d5db;
+            /* gray-300 */
+            border-radius: 10px;
+        }
+
+        #messages::-webkit-scrollbar-thumb:hover {
+            background: #9ca3af;
+            /* gray-400 */
+        }
+
+        /* Estilo para el textarea.
+          Para que crezca automáticamente con el contenido,
+          se necesitaría un pequeño script de JavaScript.
+          Por ahora, 'rows="1"' simula el estado inicial.
+        */
+        #messageInput {
+            resize: none;
+            /* Evita que el usuario cambie el tamaño manualmente */
+        }
+    </style>
+</head>
+
+<body class="bg-white font-sans h-screen">
+
+    <!-- 
+      VISTA PRINCIPAL DEL CHAT
+      Ocupa ahora toda la altura de la pantalla (h-screen) y usa flex-col
+      para posicionar el header, el contenido (mensajes) y el footer (input).
+    -->
+    <div id="chat-view" class="flex flex-col h-full">
+
+        <!-- Header -->
+        <header class="border-b border-gray-200 w-full py-4 px-6 bg-white shadow-sm">
+            <h1 class="text-lg font-semibold text-gray-800 text-center">🤖 Asistente de IA</h1>
+        </header>
+
+        <!-- Mensajes Container 
+             - 'flex-1' hace que ocupe todo el espacio disponible.
+             - 'overflow-y-auto' permite el scroll.
+             - El 'div' interno centra el contenido y añade espacio.
+        -->
+        <main id="messages-container" class="flex-1 overflow-y-auto p-4 md:p-6">
+            <div class="max-w-3xl mx-auto w-full space-y-4">
+
+                <!-- 
+                  Los mensajes se insertarán aquí dinámicamente desde chat.js
+                -->
+
+            </div>
+        </main>
+
+        <!-- Input Form (Footer) -->
+        <footer class="p-4 bg-white border-t border-gray-200 w-full shadow-inner">
+            <form id="chat-form">
+                <!-- Contenedor centrado para el input y el botón -->
+                <div class="flex items-center gap-3 max-w-3xl mx-auto">
+                    <!-- 
+                      Cambiado a <textarea> para mejor usabilidad 
+                      y soporte multilínea.
+                    -->
+                    <textarea id="messageInput" rows="1" placeholder="Escribe un mensaje a la IA..."
+                        class="flex-1 border-2 border-gray-300 rounded-xl px-4 py-2 text-gray-800 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition duration-150"
+                        autocomplete="off" required></textarea>
+
+                    <!-- 
+                      Botón de enviar ahora es redondo y solo con icono.
+                    -->
+                    <button type="submit"
+                        class="flex-shrink-0 bg-blue-600 text-white font-semibold w-10 h-10 rounded-full flex items-center justify-center hover:bg-blue-700 transition duration-150 transform hover:scale-105 focus:outline-none focus:ring-4 focus:ring-blue-300">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 rotate-90" viewBox="0 0 20 20"
+                            fill="currentColor">
+                            <path
+                                d="M10.894 2.553a1 1 0 00-1.788 0l-7 14a1 1 0 001.169 1.409l5-1.429A1 1 0 009 16.5V3.73zM12 3.73v12.77a1 1 0 00.725.966l5 1.428a1 1 0 001.17-1.408l-7-14a1 1 0 00-1.695-.31z" />
+                        </svg>
+                    </button>
+                </div>
+                <!-- Disclaimer de IA -->
+                <p class="text-xs text-gray-500 text-center mt-2">
+                    La IA puede cometer errores. Considera verificar la información importante.
+                </p>
+            </form>
+        </footer>
+    </div>
+
+    <!-- 
+      El archivo de lógica JavaScript está ahora activo.
+    -->
+    <script src="/chat.js"></script>
+</body>
+
+</html>
